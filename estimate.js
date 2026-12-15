@@ -94,7 +94,7 @@
   function message(contact, kind = '') {
     return [
       'Hi! Could I get an estimate?',
-      ...(kind ? ['Service: ' + kind] : []),
+      ...(kind ? [(kind.includes(', ') ? 'Jobs: ' : 'Service: ') + kind] : []),
       '',
       'Name: ' + contact.first.trim() + ' ' + contact.last.trim(),
       'Phone: ' + phoneDigits(contact.phone),
@@ -138,7 +138,7 @@
       '</div>',
       '<h2 id="estimate-title" tabindex="-1"></h2>',
       '<form novalidate method="dialog" autocomplete="on">',
-        '<p class="est-intro">Enter your contact details, then review and send your request in Messenger. All four fields are required.</p>',
+        '<p class="est-intro">Fill in all four fields. You’ll review the message before sending it in Messenger.</p>',
         '<div class="est-field">',
           '<label for="est-phone">Phone number</label>',
           '<input id="est-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(732) 555-0123" maxlength="24" aria-describedby="est-phone-error" required>',
@@ -161,7 +161,7 @@
           '<input id="est-email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" maxlength="254" placeholder="name@example.com" aria-describedby="est-email-error" required>',
           '<span class="est-error" id="est-email-error" hidden></span>',
         '</div>',
-        '<p id="est-hint">We’ll use the details you send to follow up about your request.</p>',
+        '<p id="est-hint">We’ll use these details to discuss your estimate.</p>',
         '<label class="est-consent" hidden><input type="checkbox"><span>Remember referral tags and ad click IDs in this tab to track the visit. Optional.</span></label>',
         '<button class="est-go" type="submit">Review message <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>',
       '</form>',
@@ -223,7 +223,10 @@
     review.hidden = !isReview;
     heading.textContent = isReview ? 'Review your message' : 'Request an estimate';
     find('.est-step').textContent = isReview ? 'Step 2 of 2' : 'Step 1 of 2';
-    if (service) find('.est-step').textContent += ' · ' + service;
+    if (service) {
+      const count = service.split(', ').length;
+      find('.est-step').textContent += ' · ' + (count > 1 ? count + ' jobs' : service);
+    }
     status.textContent = destination ? '' : 'Messenger is unavailable. Select and copy the message above.';
     if (!dialog.open) dialog.showModal();
     dialog.scrollTop = 0;

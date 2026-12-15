@@ -15,16 +15,46 @@
   matchMedia('(min-width:941px)').addEventListener('change',()=>toggle(false));
   document.querySelectorAll('svg.ico,svg.art').forEach(svg => svg.setAttribute('aria-hidden','true'));
 
+  // Keep the photo controls and the accessible list in sync.
+  const plan = document.getElementById('plan');
+  const pinControls = Array.from(plan.querySelectorAll('[data-job]'));
+  const options = Array.from(plan.querySelectorAll('.options button'));
+  const quote = document.getElementById('plan-request');
   const req = document.querySelector('.mobile-request');
+  const mobileQuote = req.querySelector('a');
+  const selected = new Set();
+  function syncJobs() {
+    const jobs = options.filter(item => selected.has(item.dataset.job))
+      .map(item => item.querySelector('strong').textContent);
+    for (const button of pinControls) {
+      button.setAttribute('aria-pressed', String(selected.has(button.dataset.job)));
+    }
+    const label = jobs.length ? 'Estimate for ' + jobs.length + (jobs.length === 1 ? ' job' : ' jobs') : 'Request an estimate';
+    quote.querySelector('span').textContent = label;
+    mobileQuote.querySelector('span').textContent = label;
+    quote.dataset.estimate = mobileQuote.dataset.estimate = jobs.join(', ');
+  }
+  for (const button of pinControls) {
+    button.addEventListener('click', () => {
+      const job = button.dataset.job;
+      if (selected.has(job)) selected.delete(job);
+      else selected.add(job);
+      syncJobs();
+    });
+  }
+  plan.hidden = false;
+  document.querySelector('.plan-link').hidden = false;
   const trigger = document.querySelector('.hero [data-estimate]');
   const setSticky = () => {
+    const buttonTop = quote.getBoundingClientRect().top;
     req.hidden = trigger.getBoundingClientRect().bottom >= 0 ||
       document.getElementById('contact').getBoundingClientRect().top < innerHeight ||
-      innerHeight < 420;
+      (buttonTop < innerHeight && quote.getBoundingClientRect().bottom > 0) || innerHeight < 420;
   };
   if ('IntersectionObserver' in window) {
     const observer = new IntersectionObserver(setSticky);
     observer.observe(trigger);
+    observer.observe(quote);
     observer.observe(document.getElementById('contact'));
     window.addEventListener('resize',setSticky);
   }

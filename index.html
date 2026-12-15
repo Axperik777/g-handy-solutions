@@ -58,7 +58,7 @@
 <header class="mast">
   <div class="wrap mast-in">
     <a class="wordmark" href="#top" aria-label="G Handy Solutions, home"><img src="assets/brand.svg" alt="G Handy Solutions" width="391" height="157"></a>
-    <nav id="nav" aria-label="Main"><a href="#services">Services</a><a href="#how">How it works</a><a href="#area">Service area</a><a href="#faq">FAQ</a></nav>
+    <nav id="nav" aria-label="Main"><a href="#services">Services</a><a href="#plan" class="plan-link" hidden>Build a list</a><a href="#how">How it works</a><a href="#area">Service area</a><a href="#faq">FAQ</a></nav>
     <a class="cta dark head-cta" data-estimate="" href="#contact"><span>Request an estimate</span><svg class="ico" aria-hidden="true"><use href="#up"/></svg></a>
     <button type="button" class="menu" aria-label="Open menu" aria-controls="nav" aria-expanded="false"><span></span><span></span></button>
   </div>
@@ -69,11 +69,12 @@
     <div class="wrap hero-in">
       <div class="place"><svg class="ico" aria-hidden="true"><use href="#pin"/></svg>Freehold, New Jersey</div>
       <h1 id="headline">Your local<br><em>handyman.</em></h1>
-      <p>One loose hinge or a whole to-do list? Tell us what needs fixing. We'll come to you.</p>
+      <p>Need a TV mounted, a desk assembled or a door fixed? Get an estimate for one job or your whole list.</p>
       <div class="actions">
         <a href="#contact" class="cta gold" data-estimate="">Request an estimate <svg class="ico" aria-hidden="true"><use href="#arrow"/></svg></a>
-        <a href="#services" class="more">Explore services <svg class="ico" aria-hidden="true"><use href="#arrow"/></svg></a>
+        <a href="#services" class="more">See services <svg class="ico" aria-hidden="true"><use href="#arrow"/></svg></a>
       </div>
+      <div class="hero-note"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 13l5 5L20 6"/></svg>Discuss pricing before you book</div>
     </div>
   </section>
   <section class="wrap jobs" id="services" aria-labelledby="jobs-title">
@@ -82,19 +83,43 @@
       <a class="inline" href="#contact" data-estimate="">Something else? <svg class="ico" aria-hidden="true"><use href="#up"/></svg></a></div>
     <div class="cards">
       <a class="job" data-estimate="Home repairs" href="#contact"><svg class="art" aria-hidden="true"><use href="#repair"/></svg><h3>Home repairs</h3><p>A door that sticks, a loose handle or a cabinet that won’t close.</p><span>Ask about repairs <svg class="ico" aria-hidden="true"><use href="#arrow"/></svg></span></a>
-      <a class="job" data-estimate="Mounting" href="#contact"><svg class="art" aria-hidden="true"><use href="#mount"/></svg><h3>Wall mounting</h3><p>A TV, mirror or floating shelf. Let us know the wall type if you can.</p><span>Ask about mounting <svg class="ico" aria-hidden="true"><use href="#arrow"/></svg></span></a>
-      <a class="job" data-estimate="Furniture assembly" href="#contact"><svg class="art" aria-hidden="true"><use href="#chair"/></svg><h3>Furniture assembly</h3><p>A new desk, dresser or bed frame. The model name helps us plan.</p><span>Ask about assembly <svg class="ico" aria-hidden="true"><use href="#arrow"/></svg></span></a>
-      <a class="job" data-estimate="Odd jobs" href="#contact"><svg class="art" aria-hidden="true"><use href="#list"/></svg><h3>Odd jobs</h3><p>Several small fixes around the house? Put them all in one request.</p><span>Ask about odd jobs <svg class="ico" aria-hidden="true"><use href="#arrow"/></svg></span></a>
+      <a class="job" data-estimate="Mounting" href="#contact"><svg class="art" aria-hidden="true"><use href="#mount"/></svg><h3>Wall mounting</h3><p>Hang a mirror, mount a TV or put up a floating shelf.</p><span>Ask about mounting <svg class="ico" aria-hidden="true"><use href="#arrow"/></svg></span></a>
+      <a class="job" data-estimate="Furniture assembly" href="#contact"><svg class="art" aria-hidden="true"><use href="#chair"/></svg><h3>Furniture assembly</h3><p>Get a boxed desk, dresser or bed frame ready to use.</p><span>Ask about assembly <svg class="ico" aria-hidden="true"><use href="#arrow"/></svg></span></a>
+      <a class="job" data-estimate="Odd jobs" href="#contact"><svg class="art" aria-hidden="true"><use href="#list"/></svg><h3>Odd jobs</h3><p>Group small tasks around the house into one request.</p><span>Ask about odd jobs <svg class="ico" aria-hidden="true"><use href="#arrow"/></svg></span></a>
+    </div>
+  </section>
+  <section class="planner" id="plan" aria-labelledby="plan-title" hidden>
+    <div class="wrap plan-in">
+      <div class="plan-lead">
+        <div class="eyebrow">Build your list</div>
+        <h2 id="plan-title">Make one visit count.</h2>
+        <p>Pick the jobs you need. We’ll confirm what we can do in one visit.</p>
+      </div>
+      <div class="room">
+        <img src="assets/entryway.webp" loading="lazy" decoding="async" alt="Example entryway with a wall mirror, wooden bench and blue door" width="1536" height="1024">
+        <span class="room-tag">Example project</span>
+        <button class="spot mirror" type="button" aria-pressed="false" aria-label="1. Hang a mirror" data-job="mirror">1</button>
+        <button class="spot bench" type="button" aria-pressed="false" aria-label="2. Assemble a bench" data-job="bench">2</button>
+        <button class="spot handle" type="button" aria-pressed="false" aria-label="3. Fix a loose door handle" data-job="handle">3</button>
+      </div>
+      <div class="plan-pick">
+        <div class="options" role="group" aria-label="Select jobs">
+          <button type="button" data-job="mirror" aria-pressed="false"><span>1</span><strong>Hang a mirror</strong></button>
+          <button type="button" data-job="bench" aria-pressed="false"><span>2</span><strong>Assemble a bench</strong></button>
+          <button type="button" data-job="handle" aria-pressed="false"><span>3</span><strong>Fix a loose door handle</strong></button>
+        </div>
+        <a href="#contact" id="plan-request" class="cta dark" data-estimate=""><span aria-live="polite">Request an estimate</span><svg class="ico" aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
     </div>
   </section>
   <section class="how" id="how" aria-labelledby="steps-title">
     <div class="wrap how-in">
       <img src="assets/visit.webp" loading="lazy" decoding="async" width="1254" height="1254" alt="A tool bag ready for a home visit">
-      <div class="steps"><div class="eyebrow">How it works</div><h2 id="steps-title">Plan your home visit</h2>
+      <div class="steps"><div class="eyebrow">How it works</div><h2 id="steps-title">From request to visit</h2>
         <ol>
-          <li><h3>Share your contact details</h3><p>Enter your name, phone number and email so we can follow up about your project.</p></li>
+          <li><h3>Share your contact details</h3><p>Choose a service or start with your name, phone number and email.</p></li>
           <li><h3>Send your message</h3><p>Review your request, copy it into Messenger and press Send. You can add a note or photo there.</p></li>
-          <li><h3>Agree on the details</h3><p>We’ll check the scope, discuss pricing and arrange a time with you before we come out.</p></li>
+          <li><h3>Agree on the details</h3><p>We’ll go over the work, pricing and timing with you before scheduling a visit.</p></li>
         </ol>
         <a href="#contact" class="cta dark" data-estimate="">Start your request <svg class="ico" aria-hidden="true"><use href="#arrow"/></svg></a>
       </div>
@@ -110,7 +135,7 @@
   <section class="wrap faq" id="faq" aria-labelledby="faq-title"><div><div class="eyebrow">FAQ</div><h2 id="faq-title">Before we visit</h2></div>
     <div class="faqs">
       <details><summary>Can I request more than one job?</summary><p>Yes. Send the list in one message and tell us which item matters most. We’ll confirm what fits into one visit.</p></details>
-      <details><summary>How much will the work cost?</summary><p>Pricing depends on the work, materials and access. Describe what you need, include measurements if you have them, and ask about any visit fee before scheduling.</p></details>
+      <details><summary>How much will the work cost?</summary><p>It depends on the work, materials and access. A photo and rough measurements help us discuss the cost and any visit fee before you book.</p></details>
       <details><summary>Can I send photos?</summary><p>Yes. Attach them in Messenger after you paste your request. A wide shot and a close-up are useful. Keep private documents and people out of the picture.</p></details>
       <details><summary>Does my request book an appointment?</summary><p>No. You and G Handy Solutions need to agree on a date and time in the conversation. We work at your location and have no walk-in office.</p></details>
     </div>
@@ -122,7 +147,7 @@
   <a class="cta gold" href="https://www.facebook.com/messages/t/GHandySolutions/" target="_blank" rel="noopener noreferrer"><svg class="ico" aria-hidden="true"><use href="#chat"/></svg> Message us</a></div>
   <div class="legal"><span>© 2026 G Handy Solutions LLC</span><a href="privacy.html">Privacy</a><a href="https://www.facebook.com/GHandySolutions/" rel="noopener noreferrer" target="_blank">Facebook</a><a href="#top">Back to top ↑</a></div>
 </div></footer>
-<div class="mobile-request" hidden><a href="#contact" class="cta gold" data-estimate="">Request an estimate <svg class="ico" aria-hidden="true"><use href="#arrow"/></svg></a></div>
+<div class="mobile-request" hidden><a href="#contact" class="cta gold" data-estimate=""><span>Request an estimate</span> <svg class="ico" aria-hidden="true"><use href="#arrow"/></svg></a></div>
 <dialog id="estimate" aria-labelledby="estimate-title" data-messenger="https://www.facebook.com/messages/t/GHandySolutions/"></dialog>
 </body>
 </html>
