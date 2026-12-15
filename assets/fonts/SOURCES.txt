@@ -1,0 +1,15 @@
+Local web fonts. Unchanged normal Latin subsets with a variable weight axis.
+
+DM Sans v17 / Version 4.004;gftools[0.9.30]
+Weight 100 to 1000
+https://www.npmjs.com/package/@fontsource-variable/dm-sans/v/5.3.1
+files/dm-sans-latin-wght-normal.woff2 -> dm-sans.woff2
+SHA-256 9fea608a947e67020c33cad9a6fe3d60c54119dfb8cff87768a8117a15ed7543
+License file dm-sans-OFL.txt
+
+Manrope v23 / Version 4.505
+Weight 200 to 800
+https://www.npmjs.com/package/@fontsource-variable/manrope/v/5.3.2
+files/manrope-latin-wght-normal.woff2 -> manrope.woff2
+SHA-256 8c2def024c1bf31aacf3624ae3c4d701269b4ec3dc765c04830839f0d36b2d9e
+License file manrope-OFL.txt
